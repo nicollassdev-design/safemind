@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Mensagens — Safemind</title>
+    <link rel="stylesheet" href="../css/shared/style.css" />
+    <link rel="stylesheet" href="../css/shared/refinement.css" />
+    <link rel="stylesheet" href="../css/shared/theme.css" />
+    <link rel="stylesheet" href="../css/shared/brand-sections.css" />
+    <link rel="stylesheet" href="../css/shared/access.css" />
+    <link rel="stylesheet" href="../css/pages/settings.css" />
+    <link rel="stylesheet" href="../css/shared/social.css" />
+    <script src="../js/shared/theme.js"></script>
+    <script>
+      document.documentElement.classList.add("auth-pending");
+      setTimeout(function () {
+        if (document.documentElement.classList.contains("auth-pending"))
+          location.replace("login.html?next=mensagens.html");
+      }, 12000);
+    </script>
+    <link rel="stylesheet" href="../css/shared/motion.css" />
+    <link rel="stylesheet" href="../css/shared/buttons.css" />
+    <script src="../js/shared/motion.js"></script>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon/favicon-16.png" />
+    <link rel="apple-touch-icon" href="../img/favicon/apple-touch-icon.png" />
+  </head>
+  <body class="settings-page chat-page">
+    <header class="settings-header">
+      <a class="logo" href="boas-vindas.html"
+        ><img class="brand-image" src="../img/brand-light.svg" alt="Safemind"
+      /></a>
+      <div class="header-actions">
+        <a class="btn btn--outline btn--sm" href="notificacoes.html">Notificações <span class="msg-badge" data-notif-badge hidden></span></a>
+        <a class="btn btn--outline btn--sm" id="back-link" href="paciente.html">← Voltar</a>
+      </div>
+    </header>
+
+    <main class="chat-main" id="chat-app" data-view="list" hidden>
+      <aside class="chat-list" aria-labelledby="chat-title">
+        <h1 id="chat-title" tabindex="-1">Mensagens</h1>
+        <button class="btn btn--outline btn--sm" id="notify-button" type="button" hidden>
+          Ativar avisos no navegador
+        </button>
+        <ul class="chat-list__items" id="conv-list"></ul>
+        <p class="settings-hint" id="conv-empty" hidden></p>
+      </aside>
+
+      <section class="chat-thread" aria-label="Conversa">
+        <p class="chat-thread__empty" id="thread-empty">Selecione uma conversa para começar.</p>
+        <div class="chat-thread__view" id="thread-view" hidden>
+          <header class="chat-thread__head">
+            <button class="btn btn--outline btn--sm chat-back" id="thread-back" type="button">← Conversas</button>
+            <button class="chat-thread__who" id="thread-who" type="button" aria-haspopup="dialog" title="Ver perfil"></button>
+            <button class="btn btn--outline btn--sm" id="thread-profile" type="button">Ver perfil</button>
+            <button class="btn btn--outline btn--sm" id="thread-share" type="button" hidden>Dados compartilhados</button>
+            <button class="btn btn--outline btn--sm" id="thread-delete" type="button">Apagar conversa</button>
+          </header>
+          <p class="chat-safety">
+            Este chat não é para emergências. Em risco imediato, ligue <strong>188</strong> (CVV) ou
+            <strong>192</strong> (SAMU). Evite enviar documentos ou dados sensíveis por aqui.
+          </p>
+          <div class="chat-safety chat-safety--share" id="share-note" hidden>
+            <p>
+              Ao enviar a primeira mensagem, o profissional verá o seu nome e a sua foto de perfil.
+              Você escolhe se ele também verá estes dados (pode mudar depois em
+              <strong>Dados compartilhados</strong>):
+            </p>
+            <div id="share-inline"></div>
+          </div>
+          <div class="chat-messages" id="messages" role="log" aria-live="polite" aria-label="Mensagens"></div>
+          <form class="chat-composer" id="composer">
+            <label class="sr-only" for="message-input">Escreva sua mensagem</label>
+            <textarea id="message-input" rows="2" maxlength="2000" placeholder="Escreva sua mensagem..." required></textarea>
+            <button class="btn btn--dark btn--sm" id="send-button" type="submit">Enviar</button>
+          </form>
+          <p class="settings-status" id="chat-status" role="alert"></p>
+        </div>
+      </section>
+    </main>
+
+
+    <dialog class="modal" id="profile-dialog" aria-labelledby="profile-title">
+      <div class="modal__inner">
+        <div id="profile-body"></div>
+        <div class="modal__actions"><button class="btn btn--dark btn--sm" id="profile-close" type="button">Fechar</button></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="share-dialog" aria-labelledby="share-title">
+      <form class="modal__inner" id="share-form" method="dialog">
+        <h2 id="share-title">Dados compartilhados</h2>
+        <p class="settings-hint">
+          Seu nome e sua foto sempre aparecem para o profissional nesta conversa. Os itens abaixo
+          só aparecem se você marcar, e você pode desmarcar quando quiser.
+        </p>
+        <div id="share-modal-controls"></div>
+        <p class="settings-status" id="share-status" role="status"></p>
+        <div class="modal__actions">
+          <button class="btn btn--outline btn--sm" id="share-cancel" type="button">Cancelar</button>
+          <button class="btn btn--dark btn--sm" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="../js/shared/chat-notify.js"></script>
+    <script type="module" src="../js/pages/mensagens.js"></script>
+  </body>
+</html>

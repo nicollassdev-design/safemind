@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Notificações — Safemind</title>
+    <link rel="stylesheet" href="../css/shared/style.css" />
+    <link rel="stylesheet" href="../css/shared/refinement.css" />
+    <link rel="stylesheet" href="../css/shared/theme.css" />
+    <link rel="stylesheet" href="../css/shared/brand-sections.css" />
+    <link rel="stylesheet" href="../css/shared/access.css" />
+    <link rel="stylesheet" href="../css/pages/settings.css" />
+    <link rel="stylesheet" href="../css/shared/social.css" />
+    <script src="../js/shared/theme.js"></script>
+    <script>
+      document.documentElement.classList.add("auth-pending");
+      setTimeout(function () {
+        if (document.documentElement.classList.contains("auth-pending"))
+          location.replace("login.html?next=notificacoes.html");
+      }, 12000);
+    </script>
+    <link rel="stylesheet" href="../css/shared/motion.css" />
+    <link rel="stylesheet" href="../css/shared/buttons.css" />
+    <script src="../js/shared/motion.js"></script>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon/favicon-16.png" />
+    <link rel="apple-touch-icon" href="../img/favicon/apple-touch-icon.png" />
+  </head>
+  <body class="settings-page chat-page">
+    <header class="settings-header">
+      <a class="logo" href="boas-vindas.html"
+        ><img class="brand-image" src="../img/brand-light.svg" alt="Safemind"
+      /></a>
+      <div class="header-actions">
+        <a class="btn btn--outline btn--sm" href="mensagens.html">Mensagens <span class="msg-badge" data-msg-badge hidden></span></a>
+        <a class="btn btn--outline btn--sm" id="back-link" href="paciente.html">← Voltar</a>
+      </div>
+    </header>
+
+    <main class="settings-main" id="notif-app" hidden>
+      <h1 id="notif-title" tabindex="-1">Notificações</h1>
+      <p class="settings-lead">Suas consultas e mensagens em um só lugar.</p>
+
+      <div class="tabs" role="tablist" aria-label="Tipo de notificação">
+        <button class="tabs__tab" role="tab" id="tab-consultas" aria-controls="panel-consultas" aria-selected="true" type="button">
+          Consultas <span class="msg-badge" id="count-consultas" hidden></span>
+        </button>
+        <button class="tabs__tab" role="tab" id="tab-mensagens" aria-controls="panel-mensagens" aria-selected="false" tabindex="-1" type="button">
+          Mensagens <span class="msg-badge" id="count-mensagens" hidden></span>
+        </button>
+      </div>
+
+      <section id="panel-consultas" role="tabpanel" aria-labelledby="tab-consultas">
+        <div id="appointments-upcoming"></div>
+        <details class="appt-past" id="appointments-past-wrap" hidden>
+          <summary>Anteriores e canceladas</summary>
+          <div id="appointments-past"></div>
+        </details>
+      </section>
+
+      <section id="panel-mensagens" role="tabpanel" aria-labelledby="tab-mensagens" hidden>
+        <div id="messages-unread"></div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/shared/chat-notify.js"></script>
+    <script type="module" src="../js/pages/notificacoes.js"></script>
+  </body>
+</html>

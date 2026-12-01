@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro de profissional — Safemind</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,800&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Bree+Serif&family=Playball&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/shared/style.css" />
+
+    <link rel="stylesheet" href="../css/pages/profissional.css" />
+    <link rel="stylesheet" href="../css/shared/refinement.css" />
+    <link rel="stylesheet" href="../css/shared/theme.css" />
+    <script src="../js/shared/theme.js"></script>
+    <link rel="stylesheet" href="../css/shared/brand-sections.css" />
+      <link rel="stylesheet" href="../css/shared/password-ui.css" />
+      <link rel="stylesheet" href="../css/shared/motion.css" />
+    <link rel="stylesheet" href="../css/shared/buttons.css" />
+    <script src="../js/shared/motion.js"></script>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon/favicon-16.png" />
+    <link rel="apple-touch-icon" href="../img/favicon/apple-touch-icon.png" />
+  </head>
+  <body class="page-pro">
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <path
+          id="petal"
+          d="M0 0 C-6 -5 -10 -9 -6.5 -13 C-3.5 -16 0 -13.5 0 -11 C0 -13.5 3.5 -16 6.5 -13 C10 -9 6 -5 0 0Z"
+        />
+        <symbol id="brand-mark" viewBox="-16 -16 32 32">
+          <g fill="none" stroke-width="1.5" stroke-linejoin="round">
+            <use href="#petal" stroke="#e6457f" />
+            <use href="#petal" stroke="#f5b400" transform="rotate(90)" />
+            <use href="#petal" stroke="#f0703a" transform="rotate(180)" />
+            <use href="#petal" stroke="#7a52d1" transform="rotate(270)" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="boas-vindas.html" aria-label="Safemind — página inicial">
+          <img class="brand-image" src="../img/brand-light.svg" alt="Safemind" />
+        </a>
+
+        <nav class="main-nav" aria-label="Principal">
+          <ul>
+            <li><a href="questionario.html">Área do paciente</a></li>
+            <li><a href="boas-vindas.html#especialistas">Profissionais</a></li>
+            <li><a href="psicologo.html">Sou psicólogo</a></li>
+            <li><a href="boas-vindas.html#contato">Contato</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn--outline btn--sm" href="login.html">Entrar</a>
+          <a class="btn btn--dark btn--sm" href="cadastro.html">Cadastrar</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="pro">
+      <div class="pro__head">
+        <a class="pro__back" href="boas-vindas.html">
+          <svg viewBox="0 0 8 10" aria-hidden="true">
+            <path d="M7 1 1 5l6 4z" fill="currentColor" />
+          </svg>
+          Voltar
+        </a>
+        <h1 class="pro__title">Cadastro de profissional</h1>
+        <p class="pro__lead">
+          Crie sua conta em menos de 1 minuto. Depois, complete seu perfil para começar a
+          receber pacientes.
+        </p>
+      </div>
+
+      <div class="pro__body">
+        <section class="pro-how" aria-labelledby="how-title">
+          <h2 id="how-title" class="pro-how__title">Como funciona</h2>
+
+          <ol class="pro-steps">
+            <li class="pro-steps__item" aria-current="step">
+              <span class="pro-steps__num" aria-hidden="true">1</span>
+              <span class="pro-steps__text">
+                <strong>Crie sua conta</strong>
+                <small>Dados básicos para começar</small>
+              </span>
+            </li>
+            <li class="pro-steps__item">
+              <span class="pro-steps__num" aria-hidden="true">2</span>
+              <span class="pro-steps__text">
+                <strong>Complete seu perfil profissional</strong>
+                <small>Especialidades, atendimento, bio e foto</small>
+              </span>
+            </li>
+            <li class="pro-steps__item">
+              <span class="pro-steps__num" aria-hidden="true">3</span>
+              <span class="pro-steps__text">
+                <strong>Envie para análise</strong>
+                <small>Validamos seu CRP e ativamos seu perfil</small>
+              </span>
+            </li>
+          </ol>
+        </section>
+
+        <button class="pro-google" type="button" id="pro-google">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+            />
+            <path
+              fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+            />
+          </svg>
+          Cadastrar com o Google
+        </button>
+        <p class="pro__note">Cada e-mail pode ter apenas um perfil. No cadastro com o Google, preencha antes WhatsApp, CRP, estado, cidade e tipo de atendimento.</p>
+
+        <div class="pro__divider"><span>ou preencha um formulário</span></div>
+
+        <form class="pro-form" action="#" method="post">
+          <div class="pro-field">
+            <label for="nome">Nome completo</label>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              placeholder="Seu nome profissional"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="pro-field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="seu@email.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="pro-field">
+            <label for="whatsapp">WhatsApp</label>
+            <input
+              id="whatsapp"
+              name="whatsapp"
+              type="tel"
+              placeholder="(00) 0000-0000"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <div class="pro-field">
+            <label for="estado">Estado (UF) onde atende</label>
+            <select id="estado" name="estado" required>
+                <option value="">Selecione</option>
+                <option value="AC">AC</option>
+                <option value="AL">AL</option>
+                <option value="AP">AP</option>
+                <option value="AM">AM</option>
+                <option value="BA">BA</option>
+                <option value="CE">CE</option>
+                <option value="DF">DF</option>
+                <option value="ES">ES</option>
+                <option value="GO">GO</option>
+                <option value="MA">MA</option>
+                <option value="MT">MT</option>
+                <option value="MS">MS</option>
+                <option value="MG">MG</option>
+                <option value="PA">PA</option>
+                <option value="PB">PB</option>
+                <option value="PR">PR</option>
+                <option value="PE">PE</option>
+                <option value="PI">PI</option>
+                <option value="RJ">RJ</option>
+                <option value="RN">RN</option>
+                <option value="RS">RS</option>
+                <option value="RO">RO</option>
+                <option value="RR">RR</option>
+                <option value="SC">SC</option>
+                <option value="SP">SP</option>
+                <option value="SE">SE</option>
+                <option value="TO">TO</option>
+            </select>
+          </div>
+
+          <div class="pro-field">
+            <label for="cidade">Cidade</label>
+            <input
+              id="cidade"
+              name="cidade"
+              type="text"
+              placeholder="Ex.: São Paulo"
+              autocomplete="address-level2"
+              maxlength="80"
+              required
+            />
+          </div>
+
+          <div class="pro-field">
+            <label for="bairro">Bairro / região <span class="pro-field__opt">(opcional)</span></label>
+            <input
+              id="bairro"
+              name="bairro"
+              type="text"
+              placeholder="Ex.: Pinheiros, Zona Sul"
+              maxlength="80"
+            />
+          </div>
+
+          <div class="pro-field">
+            <label for="atendimento">Tipo de atendimento</label>
+            <select id="atendimento" name="atendimento" required>
+              <option value="">Selecione</option>
+              <option value="presencial">Presencial</option>
+              <option value="online">Online</option>
+              <option value="ambos">Presencial e online</option>
+            </select>
+          </div>
+
+          <div class="pro-field">
+            <label for="crp">CRP</label>
+            <input
+              id="crp"
+              name="crp"
+              type="text"
+              placeholder="Ex.: 06/12345"
+              inputmode="numeric"
+              pattern="\d{2}/\d{3,6}"
+              title="Use o formato 06/12345"
+              aria-describedby="crp-hint"
+              required
+            />
+            <p id="crp-hint" class="pro-field__hint">
+              Será verificado pela nossa equipe para a ativação da conta
+            </p>
+          </div>
+
+          <div class="pro-field">
+            <label for="senha">Senha</label>
+            <input
+              id="senha"
+              name="senha"
+              type="password"
+              data-strength
+              placeholder="Crie uma senha forte."
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <p class="pro-form__message" id="pro-message" role="alert" hidden></p>
+
+          <button class="btn btn--dark pro-form__submit" type="submit">
+            Criar minha conta
+          </button>
+
+          <p class="pro-form__login">Já tem uma conta? <a href="login.html">Entrar</a></p>
+        </form>
+      </div>
+    </main>
+      <script type="module" src="../js/shared/header-session.js"></script>
+      <script type="module" src="../js/pages/profissional.js"></script>
+      <script type="module" src="../js/shared/password-ui.js"></script>
+  </body>
+</html>

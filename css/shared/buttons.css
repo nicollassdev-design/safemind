@@ -1,0 +1,40 @@
+/* ===== Botões: formato de pílula e borda colorida (mesmo degradê da barra do questionário) ===== */
+:root {
+  --rainbow: linear-gradient(90deg, #9d6bc5, #4d8bc7, #65a05d, #d7b224, #df7860, #db4d8e);
+}
+
+:is(.btn, .form-submit, .theme-toggle, .auth-google, .pro-google) {
+  border-radius: 999px !important;
+  border-width: 0 !important; /* a borda de verdade é o anel colorido abaixo */
+  position: relative;
+}
+
+
+:is(.btn, .form-submit, .theme-toggle, .auth-google, .pro-google)::before {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  background: var(--rainbow);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: 1px;
+  pointer-events: none;
+  position: absolute;
+  transition: filter 0.3s ease;
+}
+
+/* No hover as cores ficam mais vivas */
+:is(.btn, .form-submit, .theme-toggle, .auth-google, .pro-google):hover::before {
+  filter: saturate(1.35) brightness(1.08);
+}
+
+/* Botões desativados perdem a cor */
+:is(.btn, .form-submit, .auth-google, .pro-google):disabled::before {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
